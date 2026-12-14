@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# Expo / build output
+.expo/
+dist/
+web-build/
+
+# secrets: never commit real keys (this repo is public)
+.env
+.env.*
+!.env.example
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# personal agent notes (shared rules live in AGENTS.md)
+CLAUDE.local.md
+
+# OS / editor
+.DS_Store
+*.log

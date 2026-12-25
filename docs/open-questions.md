@@ -6,8 +6,8 @@
 
 | # | Question | Who answers | Why it matters |
 |---|---|---|---|
-| 1 | **Does React Native in the browser count as "frontend" for the grade? And does the course expect backend code of our own?** | Instructor | If React Native doesn't count, we move to plain React (HTML and CSS) and the plan changes a lot. If our own server code is required, the route server moves from a version 2 stretch to a must, and gets scheduled earlier. |
-| 2 | **What does the demo look like?** Live or recorded? How long? Will classmates join the trip from their own phones? | Team (+ instructor) | It decides how much demo position and demo mode need to do. |
+| 1 | **What exactly do the judges score?** | Team | We know the front end matters most to them. The details would tell us where to spend the last week. |
+| 2 | **What does the demo look like?** Live or recorded? How long? Will classmates join the trip from their own phones? | Team  | It decides how much demo position and demo mode need to do. |
 | 2a | **How do two real phones reach the demo?** The spec's demo needs two phones in one trip, but the MVP runs on one computer that nobody else can reach. Phones also need a secure (HTTPS) address before the browser gives them a location. | Team | Options: one computer opens the app, but not the database, to the room over HTTPS; a temporary secure tunnel; or cloud hosting. Until this is decided, we show two browser windows on one computer. |
 | 3 | **How many hours a week can each of us put in?** | Both of us | It decides whether version 2 (directions) makes it into the demo. The default until we know: plan version 1 fully, and treat version 2 as a stretch goal. |
 | 4 | **Version 3 challenges:** between friend groups at the same resort (the voice note suggests this), or inside one group? | Team | It changes the data model for challenges. It only matters if we get to version 3. |
@@ -15,7 +15,7 @@
 
 ## 2. Assumptions (treated as true until someone says otherwise)
 
-1. **The course accepts React Native in the browser.** Not confirmed yet; see question 1.
+1. **The judges look mainly at the front end** (Avraham, 2026-12-25). We still build the backend properly.
 2. **The demo runs in a classroom,** so demo position (1.11) and simulated skiers (1.10) are acceptable stand-ins for a real mountain.
 3. **Docs and code are in English.**
 4. **Val Thorens is the only resort needed** for the demo. The data model supports many resorts.

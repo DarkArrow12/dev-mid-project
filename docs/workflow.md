@@ -46,9 +46,24 @@ The GitHub Projects board has these columns: **Backlog → Ready → In progress
 
 **CI (continuous integration), on every PR:** GitHub Actions runs two jobs at the same time:
 1. **App checks:** `npm run check`, the same command you run yourself. Format, lint, types, unit tests, web build.
-2. **Database checks:** builds an empty database from all migration files, runs the access tests, and checks that the generated types match.
+2. **Database checks:** builds an empty database from all migration files, runs the access tests, checks that the generated types match, and uses the whole app in a real browser.
 
 **CD (continuous deployment):** none in the MVP, because everything runs on our own computers. When we host the app, every PR gets a preview link and merging to `main` updates the shared demo.
+
+## Tests are written once and kept
+
+Every check of a finished feature is saved in the repo and runs again on every PR. Nobody has to test the log-in by hand because someone changed the map.
+
+| Where | What it proves | Run it |
+|---|---|---|
+| `src/**/*.test.ts(x)` | Rules, and screens with a pretend backend | `npm test` |
+| `supabase/tests/` | Who may read and change what | `npm run db:test` |
+| `src/api/**/*.integration.test.ts` | Our code with the real local backend | `npm run test:integration` |
+| `e2e/` | The whole app, used like a person would | `npm run test:e2e` |
+
+- A test makes its own data, such as a new account with a random email. So it can run again and again, in any order, on the same database.
+- Found a bug? First save a test that fails because of it, then fix it.
+- Change a test only when the feature itself is meant to change, and say so in the PR.
 
 ## Database changes
 

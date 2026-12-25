@@ -18,6 +18,7 @@ A website that helps a ski group find each other. Expo (React Native, web first)
 - `src/app/`: routes only. A route file puts features on a screen and holds no logic.
 - `src/features/<name>/`: the screens' parts and hooks for one feature.
 - `src/components/`: shared UI pieces, once two features need one.
+- `src/theme/`: colours, text sizes and spacing. Screens never write their own colour values.
 - `src/core/`: plain TypeScript rules and calculations. No React, Expo or backend code.
 - `src/api/`: the only door to the backend. `ports.ts` says what the app needs, in the app's words. `supabase/` is one way to provide it. No Supabase type leaves this folder.
 
@@ -32,6 +33,7 @@ ESLint enforces these walls. Don't silence it. Fix the import.
 - Privileged functions (`security definer`) live in the `private` schema and set `search_path = ''`.
 - Never put a location in a live message or a log.
 - Never commit keys or passwords. This repo is public.
+- Save every check of a finished feature as a test that can run again on the same data. A flow through several screens goes in `e2e/`.
 - Write the test first for `src/core` and for access rules.
 - Expo changes every version. Check the docs for the version in `package.json`, and add packages with `npx expo install`.
 - Update the docs in the same Pull Request as the fact that changed.

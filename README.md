@@ -4,7 +4,9 @@ A website that helps a group of friends find each other at a ski resort they don
 
 It's built with React Native (Expo) and runs in the browser first, with Supabase as the backend. It's built so that it can become a real phone app, and handle many more users, without a rewrite.
 
-**Status:** the foundation works: the app opens and talks to the database. Next: accounts. **Deadline:** 2027-01-25 (mid project of our dev learning group).
+**Status:** you can create an account, log in and change your name. Next: trips.
+
+![The log-in, sign-up, home and profile pages](docs/screenshots/accounts.png) **Deadline:** 2027-01-25 (mid project of our dev learning group).
 
 ## Docs
 
@@ -34,6 +36,7 @@ The first `setup` downloads a few GB. Your database is only on your computer: yo
 | `npm run check` | App checks: format, lint, types, unit tests, web build |
 | `npm run db:test` | Tests who can see and do what in the database |
 | `npm run test:integration` | Tests the app's own code against your running database |
+| `npm run test:e2e` | Uses the whole app in a real browser. The first time, run `npx playwright install chromium` |
 | `npm run db:reset` | **Deletes your local data** and rebuilds the database from the migration files |
 | `npm run db:types` | Updates the TypeScript types after a database change |
 | `npm run db:types -- --check` | Checks that those types are up to date, without changing them |

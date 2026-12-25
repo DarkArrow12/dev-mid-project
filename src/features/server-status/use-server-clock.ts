@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import type { ClockPort } from '@/api';
+import { BackendError, type ClockPort } from '@/api';
 import { estimateClockOffset } from '@/core/server-clock';
 
 export type ServerClockState =
@@ -21,7 +21,8 @@ export function useServerClock(getClock: () => ClockPort) {
         const offsetMs = estimateClockOffset({ sentAt, serverTime, receivedAt: Date.now() });
         if (isCurrent) setState({ status: 'ready', offsetMs });
       } catch (error) {
-        console.warn('Could not read the server clock', error);
+        const code = error instanceof BackendError ? error.code : 'unknown';
+        console.warn(`Could not read the server clock: ${code}`);
         if (isCurrent) setState({ status: 'failed' });
       }
     }

@@ -8,6 +8,7 @@
 |---|---|---|---|
 | 1 | **Does React Native in the browser count as "frontend" for the grade? And does the course expect backend code of our own?** | Instructor | If React Native doesn't count, we move to plain React (HTML and CSS) and the plan changes a lot. If our own server code is required, the route server moves from a version 2 stretch to a must, and gets scheduled earlier. |
 | 2 | **What does the demo look like?** Live or recorded? How long? Will classmates join the trip from their own phones? | Team (+ instructor) | It decides how much demo position and demo mode need to do. |
+| 2a | **How do two real phones reach the demo?** The spec's demo needs two phones in one trip, but the MVP runs on one computer that nobody else can reach. Phones also need a secure (HTTPS) address before the browser gives them a location. | Team | Options: one computer opens the app, but not the database, to the room over HTTPS; a temporary secure tunnel; or cloud hosting. Until this is decided, we show two browser windows on one computer. |
 | 3 | **How many hours a week can each of us put in?** | Both of us | It decides whether version 2 (directions) makes it into the demo. The default until we know: plan version 1 fully, and treat version 2 as a stretch goal. |
 | 4 | **Version 3 challenges:** between friend groups at the same resort (the voice note suggests this), or inside one group? | Team | It changes the data model for challenges. It only matters if we get to version 3. |
 | 5 | **App name.** | Team | "Ski group app" is a placeholder. |
@@ -29,7 +30,7 @@ Each one is written into the docs as the current plan. Say so if you disagree.
 
 | Proposal | Where | Why |
 |---|---|---|
-| "Where are you?" on a friend whose sharing is **off** asks them "Share your location once?" and sends a single position only if they say yes | spec 1.8 | Keeps the privacy rule "nothing is sent while sharing is off" without making the button useless |
+| "Where are you?" on a friend whose sharing is **off** asks them "Share your location once?" and sends a single position only if they say yes | spec 1.8 | Keeps the button useful when sharing is off. It's an exception to "nothing is sent while sharing is off", so before building it we must decide who sees that single position and when it's deleted |
 | The phone-notification part of 1.8 is a stretch goal that doesn't block version 2 | spec 1.8 | Web push in an Expo web build needs hand-written files and only works on iPhone after home-screen install. It's a known time sink. |
 | **Demo position (1.11):** tap a spot at the resort; your real movement is added from there | spec 1.11 | Without it, real phones in a classroom are off the map or frozen |
 | Fake skiers in demo mode are display only, not trip members | spec 1.10 | Keeps fake data out of the real tables and access rules |

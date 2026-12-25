@@ -37,4 +37,4 @@ Open http://127.0.0.1:54323 (Supabase Studio). Look, but don't change tables the
 **Steps:** open http://localhost:8081. "Connected to the server" appears.
 **When it fails:** run `npm run db:stop` and reload. "We can't reach the server right now." and a "Try again" button appear. Run `npm run setup`, then press "Try again". The connected text comes back.
 **Proof:** in the browser's network tab, `server_time` answers 200 with the time.
-**Traps:** settings are read when the app starts. If you ran `npm run setup` while the app was running for the first time, restart `npm start`.
+**Traps:** "misconfigured" in the browser console means the settings are missing: run `npm run setup` and restart. Settings are read when the app starts. If you ran `npm run setup` while the app was running for the first time, restart `npm start`.

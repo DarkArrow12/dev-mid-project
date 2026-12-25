@@ -19,7 +19,7 @@ It's built with React Native (Expo) and runs in the browser first, with Supabase
 
 ## Running it
 
-You need [Node.js](https://nodejs.org) 22.13 or newer (22, 24 or 26) and [Docker](https://docs.docker.com/get-docker/), with Docker running.
+You need [Node.js](https://nodejs.org) 22 (22.13 or newer, the version our checks use), 24 (24.3 or newer) or 26, and [Docker](https://docs.docker.com/get-docker/) 28 or newer, with Docker running.
 
 ```bash
 npm install
@@ -31,11 +31,15 @@ The first `setup` downloads a few GB. Your database is only on your computer: yo
 
 | Command | What it does |
 |---|---|
-| `npm run check` | Everything a Pull Request must pass: format, lint, types, unit tests, web build |
+| `npm run check` | App checks: format, lint, types, unit tests, web build |
 | `npm run db:test` | Tests who can see and do what in the database |
+| `npm run test:integration` | Tests the app's own code against your running database |
 | `npm run db:reset` | **Deletes your local data** and rebuilds the database from the migration files |
 | `npm run db:types` | Updates the TypeScript types after a database change |
+| `npm run db:types -- --check` | Checks that those types are up to date, without changing them |
 | `npm run db:stop` | Stops the database and keeps its data |
+
+A Pull Request must pass all of these except `db:reset`, `db:types` and `db:stop`. GitHub runs them by itself.
 
 ## Map data
 

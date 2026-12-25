@@ -1,16 +1,10 @@
 // Starts this computer's own Supabase in Docker and writes .env.local. Safe to run again.
 // Run with: npm run setup
-import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
-const NETWORK = 'ski-group-app-local';
-const ENV_FILE = '.env.local';
+import { NETWORK, findOpenPorts, readAppSettings, run } from './local-supabase.mjs';
 
-function run(command, args, options = {}) {
-  // npx is a .cmd file on Windows, which only starts through a shell. All arguments are fixed text.
-  const shell = process.platform === 'win32' && command === 'npx';
-  return execFileSync(command, args, { encoding: 'utf8', shell, ...options });
-}
+const ENV_FILE = '.env.local';
 
 function succeeds(command, args) {
   try {
@@ -21,9 +15,13 @@ function succeeds(command, args) {
   }
 }
 
-if (!succeeds('docker', ['info'])) {
-  console.error('Docker is not running. Start Docker (or install it) and run this again.');
+function stopWith(message) {
+  console.error(message);
   process.exit(1);
+}
+
+if (!succeeds('docker', ['info'])) {
+  stopWith('Docker is not running. Start Docker (or install it) and run this again.');
 }
 
 // Docker opens ports to the whole Wi-Fi by default, and the local database has a well-known
@@ -38,20 +36,23 @@ run('npx', ['supabase', 'start', '--network-id', NETWORK], {
   stdio: ['ignore', 'ignore', 'inherit'],
 });
 
-const status = JSON.parse(
-  run('npx', ['supabase', 'status', '-o', 'json'], { stdio: ['ignore', 'pipe', 'ignore'] }),
-);
-const values = {
-  EXPO_PUBLIC_SUPABASE_URL: status.API_URL,
-  EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: status.PUBLISHABLE_KEY,
-};
+// Look at the real result instead of trusting the network's settings.
+const openPorts = findOpenPorts(run('docker', ['ps', '--format', '{{.Names}} {{.Ports}}']));
+if (openPorts.length > 0) {
+  run('npx', ['supabase', 'stop'], { stdio: 'ignore' });
+  stopWith(
+    `Stopped: other computers could have reached your database (${openPorts.join(', ')}).\n` +
+      `Run "docker network rm ${NETWORK}", then "npm run setup" again.`,
+  );
+}
 
-// Replace only our own two lines, so anything else in the file stays.
+// Replace only our own lines, so anything else in the file stays.
+const settings = readAppSettings();
 const existing = existsSync(ENV_FILE) ? readFileSync(ENV_FILE, 'utf8').split('\n') : [];
-const others = existing.filter((line) => line.trim() && !(line.split('=')[0] in values));
-const ours = Object.entries(values).map(([name, value]) => `${name}=${value}`);
+const others = existing.filter((line) => line.trim() && !(line.split('=')[0] in settings));
+const ours = Object.entries(settings).map(([name, value]) => `${name}=${value}`);
 writeFileSync(ENV_FILE, [...others, ...ours, ''].join('\n'));
 
 console.log(`Ready. Settings are in ${ENV_FILE}.`);
-console.log(`Start the app:        npm start   (http://localhost:8081)`);
-console.log(`Look at the database: ${status.STUDIO_URL}`);
+console.log('Start the app:        npm start   (http://localhost:8081)');
+console.log('Look at the database: http://127.0.0.1:54323');

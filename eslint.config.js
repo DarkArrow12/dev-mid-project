@@ -4,10 +4,17 @@ const prettierConfig = require('eslint-config-prettier/flat');
 
 // These two rules keep the folder structure honest (docs/architecture.md, "Folder structure").
 const supabaseOnlyInAdapter = {
-  group: ['@supabase/*', '@/api/supabase', '@/api/supabase/*', '**/api/supabase/*'],
+  group: [
+    '@supabase/*',
+    '@/api/supabase',
+    '@/api/supabase/*',
+    '**/api/supabase',
+    '**/api/supabase/*',
+  ],
   message: 'Only src/api may touch Supabase. Import from "@/api" instead.',
 };
 const coreStaysPure = {
+  // "../" is blocked as a whole, because every way out of src/core goes through it.
   group: [
     'react',
     'react-*',
@@ -16,11 +23,10 @@ const coreStaysPure = {
     'expo',
     'expo-*',
     '@expo/*',
-    '@/api',
-    '@/api/*',
-    '@/app/*',
-    '@/features/*',
-    '@/components/*',
+    '..',
+    '../*',
+    '@/*',
+    '!@/core',
   ],
   message: 'src/core is plain TypeScript: no React, Expo or backend code.',
 };
@@ -43,7 +49,7 @@ module.exports = defineConfig([
     rules: { 'no-restricted-imports': ['error', { patterns: [supabaseOnlyInAdapter] }] },
   },
   {
-    files: ['src/core/**/*.ts'],
+    files: ['src/core/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [supabaseOnlyInAdapter, coreStaysPure] }],
     },

@@ -11,7 +11,8 @@ export interface Backend {
   clock: ClockPort;
 }
 
-export type BackendErrorCode = 'unavailable' | 'unexpected';
+/** `misconfigured` means this computer's settings are missing: run "npm run setup". */
+export type BackendErrorCode = 'unavailable' | 'unexpected' | 'misconfigured';
 
 /** The only error type that leaves src/api. It never carries backend details to a screen. */
 export class BackendError extends Error {

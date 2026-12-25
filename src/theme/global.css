@@ -1,0 +1,67 @@
+/* Only what React Native styles can't say in a browser. Colours match theme.ts. */
+
+html {
+  --snow: #ffffff;
+  --ink: #12263f;
+
+  color-scheme: light;
+  background: var(--snow);
+  /* Fallback letters (Hebrew) get a real bold, and Barlow is never made fake-bold. */
+  font-synthesis: none;
+  /* Without these, a phone browser flashes grey on every tap and reloads on a pull. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+button,
+a {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 140ms ease;
+}
+
+a:active {
+  opacity: 0.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  button:not([aria-disabled='true']):hover {
+    filter: brightness(1.06);
+  }
+}
+
+/* Two rings, white and ink, so the focus shows on snow, on the dark sky and on orange. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--snow);
+}
+
+/* TextField draws the ring around the whole field instead. */
+input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* The page itself gets the focus only from code, after a page change. Nobody can press it. */
+main:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a {
+    transition: none;
+  }
+}

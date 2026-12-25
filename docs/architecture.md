@@ -65,7 +65,7 @@ flowchart TB
 | Map background | A free map-tile provider (builder picks, for example OpenFreeMap or MapTiler's free plan) | We draw our own lift and slope layer on top. | Builder's call |
 | Lift/slope data | **OpenSkiData** (`runs.geojson` and `lifts.geojson` from openskidata.org), cut down to one resort by our script and saved in the repo | It's OpenStreetMap data with overlapping pieces merged and difficulties normalised, rebuilt daily. Cleaning it ourselves would repeat that work. Licence: ODbL, which asks for credit and for sharing changes to the data. | Look-first search, 2026-12-25. Approved by Avraham |
 | Location | `expo-location` (watching the position while the app is open) | Works in browsers while the page is open. Background location needs an installed app (later). | Expo docs |
-| Tests | Jest (Expo's `jest-expo` setup) for logic. Manual browser checks for screens. | Logic (time formatting, throttling, routing) is easy to unit test. Screens are checked by hand in a browser. | Agent's proposal |
+| Tests | Jest (Expo's `jest-expo` setup) for logic and screens. Playwright for the whole app in a real browser. | A saved test runs again on every Pull Request, so a finished feature is never checked by hand twice. See [workflow.md](workflow.md). | Agent's proposal |
 | CI | GitHub Actions on every Pull Request | Lint, type check, tests, web build. See [workflow.md](workflow.md). | Agent's proposal |
 | Hosting (web, after the MVP) | A static host with automatic preview links per Pull Request (builder picks: Vercel, Netlify, or Expo's EAS Hosting) | The reviewer can open the change on a phone before approving it. | Builder's call |
 
@@ -86,6 +86,7 @@ src/
   app/                    routes only: thin files that put features on a screen (Expo Router)
   features/<name>/        one folder per feature: its screen parts and hooks
   components/             UI pieces shared by two or more features
+  theme/                  colours, text sizes and spacing, in one place
   core/                   plain TypeScript rules and calculations, tests next to each file
   api/
     ports.ts              what the app needs from a backend, in the app's words
@@ -111,7 +112,7 @@ Every table that holds trip data is keyed by `trip_id`, and every trip has a `re
 
 | Table | Columns (main ones) | Notes |
 |---|---|---|
-| `profiles` | `id` (= the user's login id), `display_name`, `avatar_url`, `created_at` | One row per user, created at signup |
+| `profiles` | `id` (= the user's login id), `display_name`, `created_at` (a photo may come later) | One row per user, created at signup |
 | `resorts` | `id`, `slug` (`val-thorens`), `name`, `country`, `center_lat`, `center_lng`, `bbox` | Seeded with Val Thorens |
 | `trips` | `id`, `resort_id`, `name`, `starts_on`, `ends_on`, `demo_mode` (bool), `revision`, `created_by`, `created_at` | `revision` goes up with every change that affects the map |
 | `trip_invites` | `trip_id`, `code` (unique, 128 random bits), `created_at` | Kept apart from `trips`, so reading a trip never shows its code by accident |
@@ -203,6 +204,7 @@ When `trips.demo_mode` is on, **every phone works out the same fake skiers by it
 | 2026-12-14 | Supabase now, our own route server in version 2 | Time, graded frontend, gradual backend learning | Comparison above | Avraham accepted the recommendation |
 | 2026-12-14 | Feature order: find each other → directions → challenges | Directions matter more than challenges | Avraham | Avraham |
 | 2026-12-14 | First commit straight to `main`; Pull Requests after that | An empty repo has no branch to open a PR against | Avraham's instruction | Avraham |
+| 2026-12-25 | React Native is confirmed, and version 1 needs no server of our own | The mentor, who is on the team, chose it. Supabase with our own database functions and access rules is the backend | Team conversation | Mentor, Avraham |
 | 2026-12-25 | The MVP runs on each developer's computer, no cloud | Learning and showing come first | Avraham's instruction | Avraham |
 | 2026-12-25 | Live messages carry no location; the database limits how often they're sent | Supabase stores messages for 72 hours, and a limit in the app can be skipped | Supabase docs, independent design review | Avraham approved |
 | 2026-12-25 | Ready-made ski data from OpenSkiData | The cleaning is already done | Search of existing projects | Avraham approved |

@@ -1,8 +1,6 @@
 import { BackendError, type ClockPort } from '../ports';
-import type { AppSupabaseClient } from './client';
+import { TIMEOUT_MS, type AppSupabaseClient } from './client';
 import { toBackendError } from './errors';
-
-const TIMEOUT_MS = 10_000;
 
 export function createSupabaseClock(client: AppSupabaseClient): ClockPort {
   return {

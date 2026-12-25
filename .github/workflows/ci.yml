@@ -44,3 +44,6 @@ jobs:
       - run: npm run test:integration
       - name: Generated types match the migrations
         run: npm run db:types -- --check
+      - run: npx playwright install --with-deps chromium
+      - name: Use the whole app in a real browser
+        run: npm run test:e2e

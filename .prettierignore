@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.expo/
+package-lock.json
+supabase/.temp/
+supabase/.branches/
+src/api/supabase/database.types.ts
+data/
+# The planning docs keep their hand-written layout.
+docs/
+README.md

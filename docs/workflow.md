@@ -18,7 +18,7 @@
 4. **Commit** in small steps with clear messages: `feat: join a trip with an invite code`, `fix: ...`, `docs: ...`, `test: ...`, `chore: ...`. (This style is called "Conventional Commits". It makes the history easy to scan.)
 5. **Open a PR** early. Mark it as a draft if it isn't ready. The PR description says what changed, how you tested it, and screenshots for UI changes.
 6. **CI runs** (see below). Fix anything red.
-7. **Review:** the other person reviews it, tries the preview link on their phone, and either approves or asks for changes.
+7. **Review:** the other person reviews it, runs the branch on their own computer, and either approves or asks for changes.
 8. **Squash-merge** into `main`. All of the PR's commits become one clean commit on `main`. Delete the branch.
 9. Move the issue to *Done*. Closing keywords in the PR (`Closes #12`) do this automatically.
 
@@ -44,16 +44,11 @@ The GitHub Projects board has these columns: **Backlog → Ready → In progress
 
 ## CI/CD
 
-**CI (continuous integration), on every PR:** GitHub Actions runs:
-1. install dependencies
-2. lint (code style and common mistakes)
-3. type check (`tsc`)
-4. unit tests (Jest)
-5. web build (`npx expo export --platform web`). If it doesn't build, it can't merge.
+**CI (continuous integration), on every PR:** GitHub Actions runs two jobs at the same time:
+1. **App checks:** `npm run check`, the same command you run yourself. Format, lint, types, unit tests, web build.
+2. **Database checks:** builds an empty database from all migration files, runs the access tests, and checks that the generated types match.
 
-**CD (continuous deployment):** every PR gets its own **preview link**, and merging to `main` updates the shared demo website. The host is the builder's call (see [architecture.md](architecture.md)).
-
-Start minimal: steps 1, 3 and 5 on the first day, then lint and tests as soon as there's code worth testing.
+**CD (continuous deployment):** none in the MVP, because everything runs on our own computers. When we host the app, every PR gets a preview link and merging to `main` updates the shared demo.
 
 ## Database changes
 
